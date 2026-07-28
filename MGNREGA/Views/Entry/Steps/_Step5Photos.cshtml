@@ -1,0 +1,80 @@
+@* @model EntryModel
+@{
+    var photoSections = new (string Title, string Field)[]
+    {
+        ("BEFORE WORK", "PhotoBeforeWork"),
+        ("DURING WORK", "PhotoDuringWork"),
+        ("COMPLETED WORK", "PhotoCompletedWork"),
+    };
+}
+
+<div class="step-pane" data-step="5">
+    <h6 class="section-title">GPS Location</h6>
+    <input type="hidden" id="GpsLat" name="GpsLat" value="@Model.GpsLat" />
+    <input type="hidden" id="GpsLng" name="GpsLng" value="@Model.GpsLng" />
+    <input type="hidden" id="GpsCaptured" name="GpsCaptured" data-type="bool" value="@Model.GpsCaptured.ToString().ToLower()" />
+    <div class="border rounded p-3 d-flex justify-content-between align-items-center mb-4">
+        <div id="gpsStatus">
+            @if (Model.GpsCaptured)
+            {
+                <strong>Captured</strong>
+                <br /><span class="text-muted">@Model.GpsLat, @Model.GpsLng</span>
+            }
+            else
+            {
+                <strong>Not captured</strong>
+                <br /><span class="text-muted">Click "Capture GPS" to record location</span>
+            }
+        </div>
+        <button type="button" id="btnCaptureGps" class="btn btn-dark-green">
+            <i class="bi bi-geo-alt"></i> Capture GPS
+        </button>
+    </div>
+
+    <h6 class="section-title">Geo-tagged Photos</h6>
+    <div class="row g-3 mb-4">
+        @foreach (var p in photoSections)
+        {
+            <div class="col-md-4">
+                <div class="border rounded p-2 h-100">
+                    <div class="fw-bold small mb-2">@p.Title</div>
+                    <input type="hidden" id="@p.Field" name="@p.Field" value="" />
+                    <div class="photo-box mb-2" data-for="@p.Field">
+                        <i class="bi bi-image"></i>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <label class="btn btn-outline-success btn-sm flex-fill mb-0">
+                            <i class="bi bi-camera"></i> Camera
+                            <input type="file" accept="image/*" capture="environment" class="d-none photo-input" data-target="@p.Field" />
+                        </label>
+                        <label class="btn btn-outline-success btn-sm flex-fill mb-0">
+                            <i class="bi bi-images"></i> Gallery
+                            <input type="file" accept="image/*" class="d-none photo-input" data-target="@p.Field" />
+                        </label>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <h6 class="section-title">Remarks</h6>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label small">Remarks</label>
+            <textarea class="form-control" name="Remarks" rows="2">@Model.Remarks</textarea>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label small">Issue</label>
+            <textarea class="form-control" name="Issue" rows="2">@Model.Issue</textarea>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label small">Reason for Delay</label>
+            <input type="text" class="form-control" name="ReasonForDelay" value="@Model.ReasonForDelay" />
+        </div>
+        <div class="col-md-6">
+            <label class="form-label small">Next Action</label>
+            <input type="text" class="form-control" name="NextAction" value="@Model.NextAction" />
+        </div>
+    </div>
+</div>
+ *@

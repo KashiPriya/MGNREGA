@@ -1,0 +1,349 @@
+@* @model EntryModel
+@{
+    ViewData["Title"] = string.IsNullOrEmpty(Model.Id) ? "New Entry" : "Edit Entry";
+    ViewData["PageTitle"] = string.IsNullOrEmpty(Model.Id) ? "New Entry" : "Edit Entry";
+    ViewBag.ActiveNav = "Entries";
+
+    var steps = new[] { "Basic", "Planning & Financials", "Progress & Beneficiary", "Beneficiary", "Photos & Geo" };
+    var schemes = new (string Value, string Label)[]
+    {
+        ("MGNREGA", "MGNREGA"),
+        ("Farm Pond", "Farm Pond"),
+        ("KSY (Krishi Sinchai Yojana)", "KSY (Krishi Sinchai Yojana)"),
+        ("Irrigation Well", "Irrigation Well"),
+        ("Percolation Tank", "Percolation Tank"),
+        ("Solar Pump", "Solar Pump"),
+    };
+    var years = new[] { "2023-2024", "2024-2025", "2025-2026", "2026-2027" };
+}
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <a asp-controller="Entry" asp-action="Index" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left"></i> Back to Entries
+    </a>
+    <span id="statusBadge" class="badge status-badge status-@Model.Status.ToLower()">@Model.Status</span>
+</div>
+
+<div class="wizard-card mx-auto" style="max-width: 1000px;">
+
+    <div class="wizard-header">
+        <div>
+            <h5 class="fw-bold mb-0">@ViewData["Title"]</h5>
+            <div class="text-muted small">Fill in the details below &mdash; progress is saved automatically at every step.</div>
+        </div>
+    </div>
+
+    <!-- Step indicator -->
+    <div class="step-indicator">
+        @for (int i = 0; i < steps.Length; i++)
+        {
+            <div class="step-item" data-step="@(i + 1)">
+                <div class="step-circle">@(i + 1)</div>
+                <div class="step-label">@steps[i]</div>
+            </div>
+        }
+    </div>
+
+    <form id="entryForm" class="wizard-body" onsubmit="return false;">
+
+        <input type="hidden" id="Id" name="Id" value="@Model.Id" />
+        <input type="hidden" id="Status" name="Status" value="@Model.Status" />
+        <input type="hidden" id="CurrentStep" name="CurrentStep" value="@(Model.CurrentStep == 0 ? 1 : Model.CurrentStep)" />
+
+        <!-- ================= STEP 1 : BASIC ================= -->
+        <div class="step-pane" data-step="1">
+            <h6 class="section-title">Auto-detected</h6>
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <label class="form-label small">District</label>
+                    <input type="text" class="form-control" name="District" value="@Model.District" placeholder="Ranchi" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small">Block</label>
+                    <input type="text" class="form-control" name="Block" value="@Model.Block" placeholder="Bundu" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small">Gram Panchayat</label>
+                    <input type="text" class="form-control" name="GramPanchayat" value="@Model.GramPanchayat" placeholder="Tamar" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small">Village</label>
+                    <input type="text" class="form-control" name="Village" value="@Model.Village" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small">Ward</label>
+                    <input type="text" class="form-control" name="Ward" value="@Model.Ward" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small d-block">Financial Year</label>
+                    <input type="hidden" id="FinancialYear" name="FinancialYear" value="@Model.FinancialYear" />
+                    <div class="btn-group w-100" role="group">
+                        @foreach (var y in years)
+                        {
+                            <button type="button" class="btn btn-outline-success fy-btn @(Model.FinancialYear == y ? "selected" : "")" data-value="@y">@y</button>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <h6 class="section-title">Scheme</h6>
+            <input type="hidden" id="Scheme" name="Scheme" value="@Model.Scheme" />
+            <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-3 mb-4">
+                @foreach (var s in schemes)
+                {
+                    <div class="col">
+                        <div class="scheme-card @(Model.Scheme == s.Value ? "selected" : "")" data-value="@s.Value">
+                            <i class="bi bi-flower1"></i>
+                            <div class="small">@s.Label</div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <h6 class="section-title">Details</h6>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label small">Department</label>
+                    <input type="text" class="form-control" name="Department" value="@Model.Department" placeholder="Rural Development" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small">Unit</label>
+                    <input type="text" class="form-control" name="Unit" value="@Model.Unit" placeholder="Person-days" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small">Sub Scheme</label>
+                    <input type="text" class="form-control" name="SubScheme" value="@Model.SubScheme" />
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= STEP 2 : PLANNING & FINANCIALS ================= -->
+        <div class="step-pane" data-step="2">
+            <h6 class="section-title">Planning</h6>
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <label class="form-label small">State Planned Unit</label>
+                    <input type="text" class="form-control" name="StatePlannedUnit" value="@Model.StatePlannedUnit" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small">Block Target</label>
+                    <input type="text" class="form-control" name="BlockTarget" value="@Model.BlockTarget" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small">GP Target</label>
+                    <input type="text" class="form-control" name="GPTarget" value="@Model.GPTarget" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small">Total Planned</label>
+                    <input type="text" class="form-control" name="TotalPlanned" value="@Model.TotalPlanned" />
+                </div>
+            </div>
+
+            <h6 class="section-title">Financials (&#8377;)</h6>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label small">Estimated Cost</label>
+                    <div class="input-group">
+                        <span class="input-group-text">&#8377;</span>
+                        <input type="number" step="0.01" class="form-control" name="EstimatedCost" value="@Model.EstimatedCost" />
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small">Approved Amount</label>
+                    <div class="input-group">
+                        <span class="input-group-text">&#8377;</span>
+                        <input type="number" step="0.01" class="form-control" name="ApprovedAmount" value="@Model.ApprovedAmount" />
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small">Released Amount</label>
+                    <div class="input-group">
+                        <span class="input-group-text">&#8377;</span>
+                        <input type="number" step="0.01" class="form-control" name="ReleasedAmount" value="@Model.ReleasedAmount" />
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small">Finance Mobilized</label>
+                    <div class="input-group">
+                        <span class="input-group-text">&#8377;</span>
+                        <input type="number" step="0.01" class="form-control" name="FinanceMobilized" value="@Model.FinanceMobilized" />
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small">Finance Invested</label>
+                    <div class="input-group">
+                        <span class="input-group-text">&#8377;</span>
+                        <input type="number" step="0.01" class="form-control" name="FinanceInvested" value="@Model.FinanceInvested" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= STEP 3 : PROGRESS & BENEFICIARY ================= -->
+        <div class="step-pane" data-step="3">
+            <h6 class="section-title">Physical Progress</h6>
+            <div class="row g-3 mb-4">
+                <div class="col-md-2 col-6"><label class="form-label small">Planned</label><input type="number" class="form-control" name="Planned" value="@Model.Planned" /></div>
+                <div class="col-md-2 col-6"><label class="form-label small">Sanctioned</label><input type="number" class="form-control" name="Sanctioned" value="@Model.Sanctioned" /></div>
+                <div class="col-md-2 col-6"><label class="form-label small">Completed</label><input type="number" class="form-control" name="Completed" value="@Model.Completed" /></div>
+                <div class="col-md-2 col-6"><label class="form-label small">Ongoing</label><input type="number" class="form-control" name="Ongoing" value="@Model.Ongoing" /></div>
+                <div class="col-md-2 col-6"><label class="form-label small">Pending</label><input type="number" class="form-control" name="Pending" value="@Model.Pending" /></div>
+                <div class="col-md-2 col-6"><label class="form-label small">Rejected</label><input type="number" class="form-control" name="Rejected" value="@Model.Rejected" /></div>
+            </div>
+
+            <h6 class="section-title">Women Beneficiary</h6>
+            <div class="row g-3 mb-4">
+                <div class="col-md-3 col-6"><label class="form-label small">Assets in Women's Name</label><input type="text" class="form-control" name="AssetsInWomensName" value="@Model.AssetsInWomensName" /></div>
+                <div class="col-md-3 col-6"><label class="form-label small">Women %</label><input type="number" step="0.01" class="form-control" name="WomenPercent" value="@Model.WomenPercent" /></div>
+                <div class="col-md-3 col-6"><label class="form-label small">SHG Name</label><input type="text" class="form-control" name="SHGName" value="@Model.SHGName" /></div>
+                <div class="col-md-3 col-6"><label class="form-label small">Female Beneficiaries</label><input type="number" class="form-control" name="FemaleBeneficiaries" value="@Model.FemaleBeneficiaries" /></div>
+            </div>
+
+            <h6 class="section-title">Household</h6>
+            <div class="row g-3">
+                <div class="col-md-3 col-6"><label class="form-label small">Total HH Benefited</label><input type="number" class="form-control" name="TotalHHBenefited" value="@Model.TotalHHBenefited" /></div>
+                <div class="col-md-3 col-6"><label class="form-label small">SC HH</label><input type="number" class="form-control" name="SCHH" value="@Model.SCHH" /></div>
+                <div class="col-md-3 col-6"><label class="form-label small">ST HH</label><input type="number" class="form-control" name="STHH" value="@Model.STHH" /></div>
+                <div class="col-md-3 col-6"><label class="form-label small">OBC HH</label><input type="number" class="form-control" name="OBCHH" value="@Model.OBCHH" /></div>
+                <div class="col-md-3 col-6"><label class="form-label small">General HH</label><input type="number" class="form-control" name="GeneralHH" value="@Model.GeneralHH" /></div>
+                <div class="col-md-3 col-6"><label class="form-label small">Small Farmer</label><input type="number" class="form-control" name="SmallFarmer" value="@Model.SmallFarmer" /></div>
+                <div class="col-md-3 col-6"><label class="form-label small">Marginal</label><input type="number" class="form-control" name="Marginal" value="@Model.Marginal" /></div>
+                <div class="col-md-3 col-6"><label class="form-label small">Landless</label><input type="number" class="form-control" name="Landless" value="@Model.Landless" /></div>
+            </div>
+        </div>
+
+        <!-- ================= STEP 4 : ASSET & BENEFICIARY ================= -->
+        <div class="step-pane" data-step="4">
+            <h6 class="section-title">Asset Information</h6>
+            <div class="row g-3 mb-4">
+                <div class="col-md-3 col-6"><label class="form-label small">Asset ID</label><input type="text" class="form-control" name="AssetId" value="@Model.AssetId" /></div>
+                <div class="col-md-3 col-6"><label class="form-label small">Asset Type</label><input type="text" class="form-control" name="AssetType" value="@Model.AssetType" /></div>
+                <div class="col-md-3 col-6"><label class="form-label small">Survey No.</label><input type="text" class="form-control" name="SurveyNo" value="@Model.SurveyNo" /></div>
+                <div class="col-md-3 col-6"><label class="form-label small">Area (Acre)</label><input type="number" step="0.01" class="form-control" name="AreaAcre" value="@Model.AreaAcre" /></div>
+                <div class="col-md-3"><label class="form-label small">Completion Date</label><input type="date" class="form-control" name="CompletionDate" value="@Model.CompletionDate" /></div>
+            </div>
+
+            <h6 class="section-title">Beneficiary</h6>
+            <div class="row g-3">
+                <div class="col-md-4"><label class="form-label small">Beneficiary Name</label><input type="text" class="form-control" name="BeneficiaryName" value="@Model.BeneficiaryName" /></div>
+                <div class="col-md-4"><label class="form-label small">Father/Husband</label><input type="text" class="form-control" name="FatherHusband" value="@Model.FatherHusband" /></div>
+                <div class="col-md-4"><label class="form-label small">Mobile</label><input type="text" class="form-control" name="Mobile" value="@Model.Mobile" /></div>
+                <div class="col-md-4"><label class="form-label small">Aadhaar</label><input type="text" class="form-control" name="Aadhaar" value="@Model.Aadhaar" /></div>
+                <div class="col-md-4">
+                    <label class="form-label small">Category</label>
+                    <select class="form-select" name="Category">
+                        <option value="">SC/ST/OBC/GEN</option>
+                        <option value="SC" selected="@(Model.Category == "SC")">SC</option>
+                        <option value="ST" selected="@(Model.Category == "ST")">ST</option>
+                        <option value="OBC" selected="@(Model.Category == "OBC")">OBC</option>
+                        <option value="GEN" selected="@(Model.Category == "GEN")">GEN</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small">Gender</label>
+                    <select class="form-select" name="Gender">
+                        <option value="">M / F / Other</option>
+                        <option value="M" selected="@(Model.Gender == "M")">M</option>
+                        <option value="F" selected="@(Model.Gender == "F")">F</option>
+                        <option value="Other" selected="@(Model.Gender == "Other")">Other</option>
+                    </select>
+                </div>
+                <div class="col-12">
+                    <label class="form-label small">Address</label>
+                    <textarea class="form-control" name="Address" rows="3">@Model.Address</textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= STEP 5 : PHOTOS & GEO ================= -->
+        <div class="step-pane" data-step="5">
+            <h6 class="section-title">GPS Location</h6>
+            <input type="hidden" id="GpsLat" name="GpsLat" value="@Model.GpsLat" />
+            <input type="hidden" id="GpsLng" name="GpsLng" value="@Model.GpsLng" />
+            <input type="hidden" id="GpsCaptured" name="GpsCaptured" data-type="bool" value="@Model.GpsCaptured.ToString().ToLower()" />
+            <div class="border rounded p-3 d-flex justify-content-between align-items-center mb-4">
+                <div id="gpsStatus">
+                    @if (Model.GpsCaptured)
+                    {
+                        <strong>Captured</strong>
+                        <br /><span class="text-muted">@Model.GpsLat, @Model.GpsLng</span>
+                    }
+                    else
+                    {
+                        <strong>Not captured</strong>
+                        <br /><span class="text-muted">Click "Capture GPS" to record location</span>
+                    }
+                </div>
+                <button type="button" id="btnCaptureGps" class="btn btn-dark-green">
+                    <i class="bi bi-geo-alt"></i> Capture GPS
+                </button>
+            </div>
+
+            <h6 class="section-title">Geo-tagged Photos</h6>
+
+            @{
+                var photoSections = new (string Title, string Field)[]
+                {
+                    ("BEFORE WORK", "PhotoBeforeWork"),
+                    ("DURING WORK", "PhotoDuringWork"),
+                    ("COMPLETED WORK", "PhotoCompletedWork"),
+                };
+            }
+            <div class="row g-3 mb-4">
+                @foreach (var p in photoSections)
+                {
+                    <div class="col-md-4">
+                        <div class="border rounded p-2 h-100">
+                            <div class="fw-bold small mb-2">@p.Title</div>
+                            <input type="hidden" id="@p.Field" name="@p.Field" value="" />
+                            <div class="photo-box mb-2" data-for="@p.Field">
+                                <i class="bi bi-image"></i>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <label class="btn btn-outline-success btn-sm flex-fill mb-0">
+                                    <i class="bi bi-camera"></i> Camera
+                                    <input type="file" accept="image/*" capture="environment" class="d-none photo-input" data-target="@p.Field" />
+                                </label>
+                                <label class="btn btn-outline-success btn-sm flex-fill mb-0">
+                                    <i class="bi bi-images"></i> Gallery
+                                    <input type="file" accept="image/*" class="d-none photo-input" data-target="@p.Field" />
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <h6 class="section-title">Remarks</h6>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label small">Remarks</label>
+                    <textarea class="form-control" name="Remarks" rows="2">@Model.Remarks</textarea>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small">Issue</label>
+                    <textarea class="form-control" name="Issue" rows="2">@Model.Issue</textarea>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small">Reason for Delay</label>
+                    <input type="text" class="form-control" name="ReasonForDelay" value="@Model.ReasonForDelay" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small">Next Action</label>
+                    <input type="text" class="form-control" name="NextAction" value="@Model.NextAction" />
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div class="wizard-footer">
+        <button type="button" class="btn btn-outline-secondary" id="btnBack"><i class="bi bi-arrow-left"></i> Back</button>
+        <button type="button" class="btn btn-outline-success" id="btnSaveDraft"><i class="bi bi-save2"></i> Save Draft</button>
+        <button type="button" class="btn btn-dark-green" id="btnNext">Next <i class="bi bi-arrow-right"></i></button>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/wizard.js" asp-append-version="true"></script>
+}
+ *@

@@ -1,0 +1,28 @@
+@{
+    var active = ViewBag.ActiveNav as string ?? "Entries";
+}
+<aside class="sidebar">
+    <div class="sidebar-brand">
+        <i class="bi bi-flower1"></i>
+        <span>MGNREGA Tracker</span>
+    </div>
+
+    <nav class="sidebar-nav">
+        <a href="#" class="nav-link @(active == "Dashboard" ? "active" : "")">
+            <i class="bi bi-grid-1x2"></i> Dashboard
+        </a>
+        <a asp-controller="Entry" asp-action="Index" class="nav-link @(active == "Entries" ? "active" : "")">
+            <i class="bi bi-file-earmark-text"></i> Entries
+        </a>
+        <a href="#" class="nav-link @(active == "Alerts" ? "active" : "")">
+            <i class="bi bi-bell"></i> Alerts
+        </a>
+        <a href="#" class="nav-link @(active == "Profile" ? "active" : "")">
+            <i class="bi bi-person-circle"></i> Profile
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">
+        &copy; @DateTime.Now.Year MGNREGA Field Tracker
+    </div>
+</aside>

@@ -1,0 +1,63 @@
+@* @model EntryModel
+
+<div class="step-pane" data-step="2">
+    <h6 class="section-title">Planning</h6>
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <label class="form-label small">State Planned Unit</label>
+            <input type="text" class="form-control" name="StatePlannedUnit" value="@Model.StatePlannedUnit" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small">Block Target</label>
+            <input type="text" class="form-control" name="BlockTarget" value="@Model.BlockTarget" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small">GP Target</label>
+            <input type="text" class="form-control" name="GPTarget" value="@Model.GPTarget" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small">Total Planned</label>
+            <input type="text" class="form-control" name="TotalPlanned" value="@Model.TotalPlanned" />
+        </div>
+    </div>
+
+    <h6 class="section-title">Financials (&#8377;)</h6>
+    <div class="row g-3">
+        <div class="col-md-4">
+            <label class="form-label small">Estimated Cost</label>
+            <div class="input-group">
+                <span class="input-group-text">&#8377;</span>
+                <input type="number" step="0.01" class="form-control" name="EstimatedCost" value="@Model.EstimatedCost" />
+            </div>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label small">Approved Amount</label>
+            <div class="input-group">
+                <span class="input-group-text">&#8377;</span>
+                <input type="number" step="0.01" class="form-control" name="ApprovedAmount" value="@Model.ApprovedAmount" />
+            </div>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label small">Released Amount</label>
+            <div class="input-group">
+                <span class="input-group-text">&#8377;</span>
+                <input type="number" step="0.01" class="form-control" name="ReleasedAmount" value="@Model.ReleasedAmount" />
+            </div>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label small">Finance Mobilized</label>
+            <div class="input-group">
+                <span class="input-group-text">&#8377;</span>
+                <input type="number" step="0.01" class="form-control" name="FinanceMobilized" value="@Model.FinanceMobilized" />
+            </div>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label small">Finance Invested</label>
+            <div class="input-group">
+                <span class="input-group-text">&#8377;</span>
+                <input type="number" step="0.01" class="form-control" name="FinanceInvested" value="@Model.FinanceInvested" />
+            </div>
+        </div>
+    </div>
+</div>
+ *@

@@ -1,0 +1,83 @@
+@* @model EntryModel
+@{
+    ViewData["Title"] = "Entry Details";
+    ViewData["PageTitle"] = "Entry Details";
+    ViewBag.ActiveNav = "Entries";
+}
+
+<div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+    <div class="d-flex align-items-center gap-3">
+        <a asp-controller="Entry" asp-action="Index" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left"></i> Back to Entries
+        </a>
+        <div>
+            <h5 class="m-0 fw-bold">@Model.Scheme <span class="text-muted fw-normal">&middot; @Model.DisplaySubtitle</span></h5>
+            <span class="badge status-badge status-@Model.Status.ToLower()">@Model.Status</span>
+        </div>
+    </div>
+    <a asp-controller="Entry" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-sm btn-dark-green">
+        <i class="bi bi-pencil"></i> Edit
+    </a>
+</div>
+
+<div class="row">
+    @{
+        var sections = new List<(string Title, List<(string Label, string Value)> Rows)>
+        {
+            ("Basic", new List<(string, string)> {
+                ("District", Model.District), ("Block", Model.Block),
+                ("Gram Panchayat", Model.GramPanchayat), ("Village", Model.Village),
+                ("Ward", Model.Ward), ("Financial Year", Model.FinancialYear),
+                ("Scheme", Model.Scheme), ("Department", Model.Department),
+                ("Unit", Model.Unit), ("Sub Scheme", Model.SubScheme)
+            }),
+            ("Planning & Financials", new List<(string, string)> {
+                ("State Planned Unit", Model.StatePlannedUnit), ("Block Target", Model.BlockTarget),
+                ("GP Target", Model.GPTarget), ("Total Planned", Model.TotalPlanned),
+                ("Estimated Cost", Model.EstimatedCost?.ToString("N2")), ("Approved Amount", Model.ApprovedAmount?.ToString("N2")),
+                ("Released Amount", Model.ReleasedAmount?.ToString("N2")), ("Finance Mobilized", Model.FinanceMobilized?.ToString("N2")),
+                ("Finance Invested", Model.FinanceInvested?.ToString("N2"))
+            }),
+            ("Progress & Beneficiary", new List<(string, string)> {
+                ("Planned", Model.Planned?.ToString()), ("Sanctioned", Model.Sanctioned?.ToString()),
+                ("Completed", Model.Completed?.ToString()), ("Ongoing", Model.Ongoing?.ToString()),
+                ("Pending", Model.Pending?.ToString()), ("Rejected", Model.Rejected?.ToString()),
+                ("Women %", Model.WomenPercent?.ToString()), ("SHG Name", Model.SHGName),
+                ("Total HH Benefited", Model.TotalHHBenefited?.ToString()), ("Female Beneficiaries", Model.FemaleBeneficiaries?.ToString())
+            }),
+            ("Asset & Beneficiary", new List<(string, string)> {
+                ("Asset ID", Model.AssetId), ("Asset Type", Model.AssetType),
+                ("Survey No.", Model.SurveyNo), ("Area (Acre)", Model.AreaAcre?.ToString()),
+                ("Completion Date", Model.CompletionDate), ("Beneficiary Name", Model.BeneficiaryName),
+                ("Father/Husband", Model.FatherHusband), ("Mobile", Model.Mobile),
+                ("Category", Model.Category), ("Gender", Model.Gender)
+            }),
+            ("Photos & Geo / Remarks", new List<(string, string)> {
+                ("GPS", Model.GpsCaptured ? $"{Model.GpsLat}, {Model.GpsLng}" : "Not captured"),
+                ("Remarks", Model.Remarks), ("Issue", Model.Issue),
+                ("Reason for Delay", Model.ReasonForDelay), ("Next Action", Model.NextAction)
+            }),
+        };
+    }
+
+    @foreach (var item in sections)
+    {
+        <div class="col-md-6 mb-3">
+            <div class="card h-100 shadow-sm border-0" style="border-radius:14px;">
+                <div class="card-body">
+                    <h6 class="section-title">@item.Title</h6>
+                    <div class="row">
+                        @foreach (var row in item.Rows)
+                        {
+                            <div class="col-6 mb-3">
+                                <div class="small text-muted">@row.Label</div>
+                                <div class="fw-semibold">@(string.IsNullOrWhiteSpace(row.Value) ? "-" : row.Value)</div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+ *@

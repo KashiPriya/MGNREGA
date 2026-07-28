@@ -1,0 +1,68 @@
+
+
+
+
+
+
+
+@* @model EntryModel
+@{
+    ViewData["Title"] = string.IsNullOrEmpty(Model.Id) ? "New Entry" : "Edit Entry";
+    ViewData["PageTitle"] = string.IsNullOrEmpty(Model.Id) ? "New Entry" : "Edit Entry";
+    ViewBag.ActiveNav = "Entries";
+
+    var steps = new[] { "Basic", "Planning & Financials", "Progress & Beneficiary", "Beneficiary", "Photos & Geo" };
+}
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <a asp-controller="Entry" asp-action="Index" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left"></i> Back to Entries
+    </a>
+    <span id="statusBadge" class="badge status-badge status-@Model.Status.ToLower()">@Model.Status</span>
+</div>
+
+<div class="wizard-card mx-auto">
+
+    <div class="wizard-header">
+        <div>
+            <h5 class="fw-bold mb-0">@ViewData["Title"]</h5>
+            <div class="text-muted small">Fill in the details below &mdash; progress is saved automatically at every step.</div>
+        </div>
+    </div>
+
+    <!-- Step indicator -->
+    <div class="step-indicator">
+        @for (int i = 0; i < steps.Length; i++)
+        {
+            <div class="step-item" data-step="@(i + 1)">
+                <div class="step-circle">@(i + 1)</div>
+                <div class="step-label">@steps[i]</div>
+            </div>
+        }
+    </div>
+
+    <form id="entryForm" class="wizard-body" onsubmit="return false;">
+
+        <input type="hidden" id="Id" name="Id" value="@Model.Id" />
+        <input type="hidden" id="Status" name="Status" value="@Model.Status" />
+        <input type="hidden" id="CurrentStep" name="CurrentStep" value="@(Model.CurrentStep == 0 ? 1 : Model.CurrentStep)" />
+
+        <!-- Each step lives in its own partial view under Views/Entry/Steps/ -->
+        <partial name="Steps/_Step1Basic" model="Model" />
+        <partial name="Steps/_Step2Planning" model="Model" />
+        <partial name="Steps/_Step3Progress" model="Model" />
+        <partial name="Steps/_Step4Beneficiary" model="Model" />
+        <partial name="Steps/_Step5Photos" model="Model" />
+    </form>
+
+    <div class="wizard-footer">
+        <button type="button" class="btn btn-outline-secondary" id="btnBack"><i class="bi bi-arrow-left"></i> Back</button>
+        <button type="button" class="btn btn-outline-success" id="btnSaveDraft"><i class="bi bi-save2"></i> Save Draft</button>
+        <button type="button" class="btn btn-dark-green" id="btnNext">Next <i class="bi bi-arrow-right"></i></button>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/wizard.js" asp-append-version="true"></script>
+}
+ *@

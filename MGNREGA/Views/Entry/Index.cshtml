@@ -1,0 +1,103 @@
+@model IReadOnlyList<MGNAREGA_Stat>
+@{
+    ViewData["Title"] = "My Entries";
+    ViewData["PageTitle"] = "My Entries";
+    ViewBag.ActiveNav = "Entries";
+    var current = ViewBag.CurrentStatus as string ?? "All";
+    var filters = new[] { "All", "Draft", "Submitted", "Approved" };
+
+    var allForCounts = ViewBag.AllForCounts as List<MGNAREGA_Stat> ?? Model;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <div>
+        <h3 class="fw-bold text-dark-green mb-0">My Entries</h3>
+        <div class="text-muted small">Track and manage all your field entries</div>
+    </div>
+    <a asp-controller="Entry" asp-action="Create" class="btn btn-dark-green">
+        <i class="bi bi-plus-lg"></i> New Entry
+    </a>
+</div>
+
+<!-- Stat cards -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="stat-card d-flex align-items-center gap-3">
+            <div class="stat-icon" style="background:#e4f3e9;color:var(--accent-green);"><i class="bi bi-collection"></i></div>
+            <div>
+                <div class="stat-value">@Model.Count</div>
+                <div class="text-muted small">@(current == "All" ? "Total Entries" : current + " Entries")</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-card d-flex align-items-center gap-3">
+            <div class="stat-icon" style="background:#fdeeba;color:#8a6d1a;"><i class="bi bi-send-check"></i></div>
+            <div>
+                <div class="stat-value">@allForCounts.Count(e => e.Status == "Submitted")</div>
+                <div class="text-muted small">Submitted</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-card d-flex align-items-center gap-3">
+            <div class="stat-icon" style="background:#e5e7eb;color:#495057;"><i class="bi bi-pencil-square"></i></div>
+            <div>
+                <div class="stat-value">@allForCounts.Count(e => e.Status == "Draft")</div>
+                <div class="text-muted small">Drafts</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-card d-flex align-items-center gap-3">
+            <div class="stat-icon" style="background:#d1f0dd;color:#166534;"><i class="bi bi-check2-circle"></i></div>
+            <div>
+                <div class="stat-value">@allForCounts.Count(e => e.Status == "Approved")</div>
+                <div class="text-muted small">Approved</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <div class="d-flex gap-2 filter-pills">
+        @foreach (var f in filters)
+        {
+            <a asp-controller="Entry" asp-action="Index" asp-route-status="@f"
+               class="btn btn-sm rounded-pill @(current == f ? "btn-dark-green" : "btn-outline-secondary")">
+                @f
+            </a>
+        }
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="text-center text-muted py-5">
+        <i class="bi bi-inbox display-4 d-block mb-3"></i>
+        No entries found for "@current".
+    </div>
+}
+else
+{
+    <div class="entry-grid">
+        @foreach (var e in Model)
+        {
+            <a asp-controller="Entry" asp-action="Edit" asp-route-id="@e.Id" class="text-decoration-none text-reset">
+                <div class="card entry-card h-100">
+                    <div class="card-body d-flex align-items-start">
+                        <div class="entry-icon me-3"><i class="bi bi-flower1"></i></div>
+                        <div class="flex-grow-1 overflow-hidden">
+                            <div class="fw-bold text-dark text-truncate">
+                                @e.Scheme <span class="text-muted fw-normal">&middot; @e.DisplaySubtitle</span>
+                            </div>
+                            <div class="small text-muted">FY @e.FinancialYear &middot; @e.GramPanchayat</div>
+                            <div class="small text-muted">Updated @e.UpdatedAt.ToString("dd/MM/yyyy, HH:mm:ss")</div>
+                            <span class="badge status-badge status-@e.Status.ToLower() mt-2">@e.Status</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        }
+    </div>
+}

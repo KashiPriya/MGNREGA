@@ -1,0 +1,34 @@
+@* @model EntryModel
+
+<div class="step-pane" data-step="3">
+    <h6 class="section-title">Physical Progress</h6>
+    <div class="row g-3 mb-4">
+        <div class="col-md-2 col-6"><label class="form-label small">Planned</label><input type="number" class="form-control" name="Planned" value="@Model.Planned" /></div>
+        <div class="col-md-2 col-6"><label class="form-label small">Sanctioned</label><input type="number" class="form-control" name="Sanctioned" value="@Model.Sanctioned" /></div>
+        <div class="col-md-2 col-6"><label class="form-label small">Completed</label><input type="number" class="form-control" name="Completed" value="@Model.Completed" /></div>
+        <div class="col-md-2 col-6"><label class="form-label small">Ongoing</label><input type="number" class="form-control" name="Ongoing" value="@Model.Ongoing" /></div>
+        <div class="col-md-2 col-6"><label class="form-label small">Pending</label><input type="number" class="form-control" name="Pending" value="@Model.Pending" /></div>
+        <div class="col-md-2 col-6"><label class="form-label small">Rejected</label><input type="number" class="form-control" name="Rejected" value="@Model.Rejected" /></div>
+    </div>
+
+    <h6 class="section-title">Women Beneficiary</h6>
+    <div class="row g-3 mb-4">
+        <div class="col-md-3 col-6"><label class="form-label small">Assets in Women's Name</label><input type="text" class="form-control" name="AssetsInWomensName" value="@Model.AssetsInWomensName" /></div>
+        <div class="col-md-3 col-6"><label class="form-label small">Women %</label><input type="number" step="0.01" class="form-control" name="WomenPercent" value="@Model.WomenPercent" /></div>
+        <div class="col-md-3 col-6"><label class="form-label small">SHG Name</label><input type="text" class="form-control" name="SHGName" value="@Model.SHGName" /></div>
+        <div class="col-md-3 col-6"><label class="form-label small">Female Beneficiaries</label><input type="number" class="form-control" name="FemaleBeneficiaries" value="@Model.FemaleBeneficiaries" /></div>
+    </div>
+
+    <h6 class="section-title">Household</h6>
+    <div class="row g-3">
+        <div class="col-md-3 col-6"><label class="form-label small">Total HH Benefited</label><input type="number" class="form-control" name="TotalHHBenefited" value="@Model.TotalHHBenefited" /></div>
+        <div class="col-md-3 col-6"><label class="form-label small">SC HH</label><input type="number" class="form-control" name="SCHH" value="@Model.SCHH" /></div>
+        <div class="col-md-3 col-6"><label class="form-label small">ST HH</label><input type="number" class="form-control" name="STHH" value="@Model.STHH" /></div>
+        <div class="col-md-3 col-6"><label class="form-label small">OBC HH</label><input type="number" class="form-control" name="OBCHH" value="@Model.OBCHH" /></div>
+        <div class="col-md-3 col-6"><label class="form-label small">General HH</label><input type="number" class="form-control" name="GeneralHH" value="@Model.GeneralHH" /></div>
+        <div class="col-md-3 col-6"><label class="form-label small">Small Farmer</label><input type="number" class="form-control" name="SmallFarmer" value="@Model.SmallFarmer" /></div>
+        <div class="col-md-3 col-6"><label class="form-label small">Marginal</label><input type="number" class="form-control" name="Marginal" value="@Model.Marginal" /></div>
+        <div class="col-md-3 col-6"><label class="form-label small">Landless</label><input type="number" class="form-control" name="Landless" value="@Model.Landless" /></div>
+    </div>
+</div>
+ *@

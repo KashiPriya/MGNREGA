@@ -1,0 +1,80 @@
+@* @model EntryModel
+@{
+    var schemes = new (string Value, string Label)[]
+    {
+        ("MGNREGA", "MGNREGA"),
+        ("Farm Pond", "Farm Pond"),
+        ("KSY (Krishi Sinchai Yojana)", "KSY (Krishi Sinchai Yojana)"),
+        ("Irrigation Well", "Irrigation Well"),
+        ("Percolation Tank", "Percolation Tank"),
+        ("Solar Pump", "Solar Pump"),
+    };
+    var years = new[] { "2023-2024", "2024-2025", "2025-2026", "2026-2027" };
+}
+
+<div class="step-pane" data-step="1">
+    <h6 class="section-title">Auto-detected</h6>
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <label class="form-label small">District</label>
+            <input type="text" class="form-control" name="District" value="@Model.District" placeholder="Ranchi" />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label small">Block</label>
+            <input type="text" class="form-control" name="Block" value="@Model.Block" placeholder="Bundu" />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label small">Gram Panchayat</label>
+            <input type="text" class="form-control" name="GramPanchayat" value="@Model.GramPanchayat" placeholder="Tamar" />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label small">Village</label>
+            <input type="text" class="form-control" name="Village" value="@Model.Village" />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label small">Ward</label>
+            <input type="text" class="form-control" name="Ward" value="@Model.Ward" />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label small d-block">Financial Year</label>
+            <input type="hidden" id="FinancialYear" name="FinancialYear" value="@Model.FinancialYear" />
+            <div class="btn-group w-100" role="group">
+                @foreach (var y in years)
+                {
+                    <button type="button" class="btn btn-outline-success fy-btn @(Model.FinancialYear == y ? "selected" : "")" data-value="@y">@y</button>
+                }
+            </div>
+        </div>
+    </div>
+
+    <h6 class="section-title">Scheme</h6>
+    <input type="hidden" id="Scheme" name="Scheme" value="@Model.Scheme" />
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-3 mb-4">
+        @foreach (var s in schemes)
+        {
+            <div class="col">
+                <div class="scheme-card @(Model.Scheme == s.Value ? "selected" : "")" data-value="@s.Value">
+                    <i class="bi bi-flower1"></i>
+                    <div class="small">@s.Label</div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <h6 class="section-title">Details</h6>
+    <div class="row g-3">
+        <div class="col-md-4">
+            <label class="form-label small">Department</label>
+            <input type="text" class="form-control" name="Department" value="@Model.Department" placeholder="Rural Development" />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label small">Unit</label>
+            <input type="text" class="form-control" name="Unit" value="@Model.Unit" placeholder="Person-days" />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label small">Sub Scheme</label>
+            <input type="text" class="form-control" name="SubScheme" value="@Model.SubScheme" />
+        </div>
+    </div>
+</div>
+ *@

@@ -1,4 +1,35 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
+// ---------- Global page loader helpers ----------
+const PageLoader = {
+    el: null,
+    counter: 0,
+    init() { this.el = document.getElementById('pageLoader'); },
+    show() {
+        this.counter++;
+        if (this.el) this.el.classList.add('active');
+    },
+    hide() {
+        this.counter = Math.max(0, this.counter - 1);
+        if (this.counter === 0 && this.el) this.el.classList.remove('active');
+    }
+};
 
-// Write your JavaScript code.
+document.addEventListener('DOMContentLoaded', () => PageLoader.init());
+
+// Automatically show/hide the page loader for every axios request
+if (window.axios) {
+    axios.interceptors.request.use((config) => {
+        PageLoader.show();
+        return config;
+    }, (error) => {
+        PageLoader.hide();
+        return Promise.reject(error);
+    });
+
+    axios.interceptors.response.use((response) => {
+        PageLoader.hide();
+        return response;
+    }, (error) => {
+        PageLoader.hide();
+        return Promise.reject(error);
+    });
+}

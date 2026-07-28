@@ -1,4 +1,5 @@
 using MGNREGA.Data;
+using MGNREGA.Repositories;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -22,6 +23,11 @@ builder.Services.AddSession(options =>
     options.Cookie.HttpOnly = true;
     options.Cookie.IsEssential = true;
 });
+
+
+// Dummy DB (JSON file backed) repository - registered as Singleton so the
+// in-memory cache + file survives across requests for the lifetime of the app.
+builder.Services.AddSingleton<IEntryRepository, JsonFileEntryRepository>();
 
 var app = builder.Build();
 
